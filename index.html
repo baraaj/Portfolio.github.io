@@ -337,6 +337,12 @@
   @keyframes monte { from { transform: scaleY(0); } }
   @keyframes trace { to { stroke-dashoffset: 0; } }
 
+  /* Chiffres clés */
+  .chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; animation: fadeUp 0.9s 0.25s ease both; }
+  .chiffres .stat-card { border-radius: 18px; padding: 1.2rem 1.5rem; }
+  .chiffres .stat-num { font-size: 2.6rem; }
+  .chiffres .stat-label { font-size: 0.95rem; letter-spacing: 0; }
+
   /* Bandeau des outils */
   .logos-section { padding: 1.5rem 0; }
   .tool-item { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.15rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color 0.25s; padding: 0 2.4rem; }
@@ -496,6 +502,12 @@
         <a href="https://www.linkedin.com/in/baraa-djeridi/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
       </div>
     </div>
+    <div>
+    <!-- Chiffres clés -->
+    <div class="chiffres">
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Années d'expérience, stages inclus</div></div>
+      <div class="stat-card"><div class="stat-num">40</div><div class="stat-label">Sessions de storytelling</div></div>
+    </div>
     <!-- Tableau de bord animé (décoratif). Les 3 chiffres viennent du CV. -->
     <div class="ecran">
       <div class="ecran-kpis">
@@ -508,6 +520,7 @@
         <rect class="b" x="14" y="118" width="32" height="52" rx="5" style="animation-delay:0.50s"/><rect class="b" x="64" y="100" width="32" height="70" rx="5" style="animation-delay:0.56s"/><rect class="b" x="114" y="109" width="32" height="61" rx="5" style="animation-delay:0.62s"/><rect class="b" x="164" y="82" width="32" height="88" rx="5" style="animation-delay:0.68s"/><rect class="b" x="214" y="90" width="32" height="80" rx="5" style="animation-delay:0.74s"/><rect class="b" x="264" y="62" width="32" height="108" rx="5" style="animation-delay:0.80s"/><rect class="b" x="314" y="72" width="32" height="98" rx="5" style="animation-delay:0.86s"/><rect class="b" x="364" y="42" width="32" height="128" rx="5" style="animation-delay:0.92s"/><rect class="b" x="414" y="50" width="32" height="120" rx="5" style="animation-delay:0.98s"/><rect class="b" x="464" y="20" width="32" height="150" rx="5" style="animation-delay:1.04s"/>
         <polyline class="courbe" pathLength="1" points="30,96 80,78 130,87 180,60 230,68 280,40 330,50 380,20 430,28 480,-2"/>
       </svg>
+    </div>
     </div>
   </div>
 </section>
