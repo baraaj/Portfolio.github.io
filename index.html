@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Baraa Djeridi — Data Analyst Power BI</title>
-<meta name="description" content="Portfolio de Baraa Djeridi, Data Analyst : Power BI, Microsoft Fabric, SQL, Python."/>
+<title>Baraa Djeridi — Data Analyst &amp; Consultante BI</title>
+<meta name="description" content="Portfolio de Baraa Djeridi, Data Analyst et Consultante Business Intelligence : Power BI, Microsoft Fabric, SQL, Python."/>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -367,6 +367,7 @@
   /* s'il reste une carte seule sur la dernière ligne, elle prend toute la largeur */
   @media (min-width: 901px) {
     .project-card:last-child:nth-child(even) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+    .project-card:last-child:nth-child(even) .project-preview { height: 100%; }
   }
   .project-card { min-width: 0; }
   .project-card:first-child > * { min-width: 0; }
@@ -487,8 +488,8 @@
   <div class="hero-grid">
     <div>
       <h1>Baraa<br/><em>Djeridi</em></h1>
-      <p class="hero-metier">Data Analyst, Power BI et Microsoft Fabric</p>
-      <p class="hero-sub">Je modélise les données, j'automatise les pipelines et je construis des tableaux de bord utiles à la décision.</p>
+      <p class="hero-metier">Data Analyst &amp; Consultante Business Intelligence</p>
+      <p class="hero-sub">Spécialisée en Power BI et Microsoft Fabric. Je construis des pipelines, je modélise les données et je crée des tableaux de bord utiles à la décision.</p>
       <div class="hero-actions">
         <a href="#contact" class="btn btn-primary">Me contacter</a>
         <a href="assets/files/resume.pdf" download="CV_Baraa_DJERIDI.pdf" class="btn btn-cv"><span>Télécharger le CV</span></a>
@@ -621,24 +622,24 @@
     <h2 class="section-title">Projets</h2>
     <div class="projects-grid" id="projectsGrid">
 
-      <div class="project-card reveal">
+      <div class="project-card capture reveal">
         <div class="project-preview">
-          <iframe src="https://public.tableau.com/views/Consultations_Dashboard/Dashboard1?:embed=yes&:showVizHome=no&:toolbar=no" scrolling="no" loading="lazy" title="Dashboard des consultations médicales"></iframe>
-          <div class="project-overlay"><a href="https://public.tableau.com/app/profile/baraa.djeridi/viz/Consultations_Dashboard/Dashboard1" target="_blank" rel="noopener" class="project-overlay-btn">Voir le dashboard</a></div>
+          <img src="images/consultations-medicales.png" alt="Aperçu du dashboard des consultations médicales"/>
+          <div class="project-overlay"><a href="images/consultations-medicales.png" data-galerie="dashboards" data-titre="Consultations médicales (données fictives)" class="project-overlay-btn">Agrandir</a></div>
         </div>
         <div class="project-body">
           <div class="project-header">
             <div class="project-title">Consultations médicales</div>
             <span class="project-type">Tableau Public</span>
           </div>
-          <p class="project-desc">Dashboard interactif d'analyse des consultations médicales.</p>
+          <p class="project-desc">Dashboard interactif pour suivre l'activité d'une clinique, avec des données fictives.</p>
           <ul class="project-highlights">
-            <li>Coût moyen des consultations</li>
-            <li>Répartition par région</li>
-            <li>Tendances annuelles et taux de croissance</li>
+            <li>Nombre de consultations, montant total et temps d'attente moyen</li>
+            <li>Répartition par spécialité, âge et sexe des patients</li>
+            <li>Évolution par mois et montants remboursés</li>
           </ul>
           <div class="project-footer">
-            <div class="project-tags"><span class="project-tag">Tableau</span><span class="project-tag">Data Viz</span><span class="project-tag">Santé</span></div>
+            <div class="project-tags"><span class="project-tag">Tableau</span><span class="project-tag">Santé</span><span class="project-tag">Données fictives</span></div>
             <a href="https://public.tableau.com/app/profile/baraa.djeridi/viz/Consultations_Dashboard/Dashboard1" target="_blank" rel="noopener" class="project-link">Ouvrir</a>
           </div>
         </div>
