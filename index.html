@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Baraa Djeridi — Data Analyst Power BI</title>
+<meta name="description" content="Portfolio de Baraa Djeridi, Data Analyst : Power BI, Microsoft Fabric, SQL, Python."/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── COULEURS DU MODE SOMBRE ── */
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #08111c; --surface: #0c1826; --card: #11202f; --border: #20354a;
+    --accent: #45d6c4; --accent2: #ffc46b; --accent-soft: rgba(69,214,196,0.11);
+    --text: #e4edf5; --muted: #93a8bb; --white: #ffffff; --li-color: #b9c9d7;
+    --nav-bg: rgba(8,17,28,0.82); --grid-color: rgba(69,214,196,0.05);
+    --hero-grad: radial-gradient(circle at 82% 30%, #10394a 0%, transparent 48%), radial-gradient(circle at 8% 95%, #2b2a2c 0%, transparent 38%), #08111c;
+    --btn-primary-text: #05211d; --project-overlay: rgba(8,17,28,0.84);
+    --logos-bg: #0c1826; --logos-fade: #0c1826;
+  }
+  /* ── COULEURS DU MODE CLAIR ── */
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f8fa; --surface: #ffffff; --card: #ffffff; --border: #d5e1e8;
+    --accent: #08776e; --accent2: #c96f12; --accent-soft: rgba(8,119,110,0.08);
+    --text: #132433; --muted: #526779; --white: #0c1b29; --li-color: #3b5063;
+    --nav-bg: rgba(244,248,250,0.88); --grid-color: rgba(8,119,110,0.06);
+    --hero-grad: radial-gradient(circle at 82% 30%, #c9efe8 0%, transparent 50%), radial-gradient(circle at 8% 95%, #ffe9c9 0%, transparent 38%), #f4f8fa;
+    --btn-primary-text: #ffffff; --project-overlay: rgba(244,248,250,0.88);
+    --logos-bg: #ffffff; --logos-fade: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Figtree', sans-serif;
+    background: var(--bg); color: var(--text);
+    font-size: 15px; line-height: 1.7; overflow-x: hidden;
+    transition: background 0.45s ease, color 0.45s ease;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: var(--nav-bg); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.45s, border-color 0.45s;
+  }
+  .nav-logo { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.1rem; color: var(--accent); letter-spacing: 0.05em; transition: color 0.45s; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: color 0.25s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-cv { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; text-decoration: none; padding: 0.5rem 1rem; border-radius: 3px; border: 1px solid var(--accent); color: var(--accent); background: transparent; transition: all 0.25s ease; }
+  .nav-cv:hover { background: var(--accent); color: var(--btn-primary-text); }
+  .theme-toggle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.15); outline: none; flex-shrink: 0; }
+  .theme-toggle:hover { border-color: var(--accent); transform: scale(1.12) rotate(20deg); box-shadow: 0 4px 18px rgba(20,150,140,0.3); }
+
+  /* ── HERO ── */
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; background: var(--hero-grad); transition: background 0.45s; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .hero-tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 0.35rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem; animation: fadeUp 0.8s ease both; transition: color 0.45s, border-color 0.45s; }
+  h1 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.05; color: var(--white); font-weight: 700; animation: fadeUp 0.8s 0.1s ease both; transition: color 0.45s; }
+  h1 em { font-style: italic; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shimmer 3s linear 1s infinite; }
+  @keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+  .hero-sub { margin-top: 1.4rem; color: var(--muted); font-size: 1rem; font-weight: 300; max-width: 420px; line-height: 1.8; animation: fadeUp 0.8s 0.2s ease both; transition: color 0.45s; }
+  .hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; font-weight: 500; border-radius: 3px; transition: all 0.25s; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: var(--btn-primary-text); border: 1px solid var(--accent); }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-cv { background: transparent; color: var(--accent); border: 1px solid var(--accent); position: relative; overflow: hidden; }
+  .btn-cv::before { content: ''; position: absolute; inset: 0; background: var(--accent); transform: translateY(100%); transition: transform 0.3s ease; z-index: 0; }
+  .btn-cv:hover::before { transform: translateY(0); }
+  .btn-cv span { position: relative; z-index: 1; transition: color 0.3s ease; }
+  .btn-cv:hover span { color: var(--btn-primary-text); }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; animation: fadeUp 0.8s 0.4s ease both; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.8rem; transition: border-color 0.3s, transform 0.3s, background 0.45s; }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .stat-num { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 2.8rem; color: var(--accent); font-weight: 700; line-height: 1; transition: color 0.45s; }
+  .stat-label { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; margin-top: 0.4rem; transition: color 0.45s; }
+  .hero-deco { position: absolute; top: 10%; right: -5%; width: 55%; height: 90%; background: radial-gradient(ellipse at 60% 40%, var(--grid-color) 0%, transparent 70%); pointer-events: none; }
+  .grid-lines { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px); background-size: 60px 60px; }
+
+  /* ══════════════════════════════════════
+     ── LOGOS TICKER ──
+  ══════════════════════════════════════ */
+  .logos-section {
+    background: var(--logos-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.2rem 0;
+    position: relative;
+    transition: background 0.45s, border-color 0.45s;
+  }
+  .logos-label {
+    text-align: center;
+    font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1.6rem;
+    font-weight: 600;
+    transition: color 0.45s;
+  }
+  .logos-track-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+  .logos-track-wrap::before,
+  .logos-track-wrap::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2; pointer-events: none;
+  }
+  .logos-track-wrap::before { left: 0; background: linear-gradient(to right, var(--logos-fade), transparent); transition: background 0.45s; }
+  .logos-track-wrap::after  { right: 0; background: linear-gradient(to left, var(--logos-fade), transparent); transition: background 0.45s; }
+
+  /* PC : ticker auto, pause au hover */
+  .logos-track {
+    display: flex; align-items: center; gap: 0;
+    width: max-content;
+    animation: ticker 32s linear infinite;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .logos-track:hover { animation-play-state: paused; }
+  .logos-track.is-paused { animation-play-state: paused; }
+
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .logo-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.6rem; padding: 0 3rem;
+    border-right: 1px solid var(--border);
+    transition: border-color 0.45s;
+    flex-shrink: 0;
+  }
+  .logo-item:last-child { border-right: none; }
+
+  .logo-img-wrap {
+    width: 120px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+  }
+  .logo-item:hover .logo-img-wrap { transform: scale(1.08); }
+  .logo-img-wrap img {
+    max-width: 100%; max-height: 44px;
+    object-fit: contain;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .logo-item:hover .logo-img-wrap img { opacity: 1; }
+
+  .logo-svg {
+    width: 120px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    filter: var(--logo-filter);
+    transition: filter 0.3s ease;
+    pointer-events: none;
+  }
+  .logo-item:hover .logo-svg { filter: var(--logo-filter-hover); }
+  .logo-svg svg { max-width: 110px; max-height: 40px; }
+
+  .logo-name {
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500;
+    transition: color 0.3s;
+    pointer-events: none;
+  }
+  .logo-item:hover .logo-name { color: var(--accent); }
+
+  /* hint visible uniquement sur mobile */
+  .logos-hint {
+    text-align: center;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); opacity: 0.45;
+    margin-top: 1rem;
+    display: none;
+  }
+  @media (max-width: 768px) { .logos-hint { display: block; } }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; transition: background 0.45s; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; transition: color 0.45s; }
+  .section-title { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: clamp(2rem, 3vw, 3rem); color: var(--white); font-weight: 700; margin-bottom: 3rem; transition: color 0.45s; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--surface); }
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); position: relative; transition: border-color 0.45s; }
+  .exp-item::before { content: ''; position: absolute; left: -4rem; top: 0; bottom: 0; width: 2px; background: transparent; transition: background 0.3s; }
+  .exp-item:hover::before { background: var(--accent); }
+  .exp-date { color: var(--muted); font-size: 0.82rem; padding-top: 0.2rem; transition: color 0.45s; }
+  .exp-company { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.35rem; color: var(--white); font-weight: 700; transition: color 0.45s; }
+  .exp-title { color: var(--accent); font-size: 0.85rem; letter-spacing: 0.08em; margin: 0.3rem 0 0.8rem; font-weight: 500; transition: color 0.45s; }
+  .exp-location { color: var(--muted); font-size: 0.78rem; margin-bottom: 1rem; transition: color 0.45s; }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-points li { font-size: 0.88rem; color: var(--li-color); line-height: 1.6; padding-left: 1rem; position: relative; transition: color 0.45s; }
+  .exp-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+  .exp-type { display: inline-block; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 2px; margin-top: 0.8rem; transition: color 0.45s, border-color 0.45s; }
+
+  /* ── PROJETS ── */
+  #projects { background: var(--bg); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.3s, transform 0.3s, background 0.45s; }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-6px); }
+  .project-preview { position: relative; height: 200px; overflow: hidden; background: var(--surface); display: flex; align-items: center; justify-content: center; }
+  .project-preview iframe { width: 170%; height: 170%; transform: scale(0.59) translate(-24%, -24%); border: none; pointer-events: none; }
+  .project-preview-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; color: var(--muted); }
+  .project-preview-placeholder .preview-icon { font-size: 3rem; opacity: 0.4; }
+  .project-preview-placeholder span { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; }
+  .project-overlay { position: absolute; inset: 0; background: var(--project-overlay); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+  .project-card:hover .project-overlay { opacity: 1; }
+  .project-overlay-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.5rem; border-radius: 3px; background: var(--accent); color: var(--btn-primary-text); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: transform 0.2s; }
+  .project-overlay-btn:hover { transform: scale(1.05); }
+  .project-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .project-title { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.15rem; color: var(--white); font-weight: 700; line-height: 1.3; transition: color 0.45s; }
+  .project-type { flex-shrink: 0; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 0.2rem 0.6rem; border-radius: 2px; margin-top: 0.2rem; transition: color 0.45s, border-color 0.45s; }
+  .project-desc { color: var(--li-color); font-size: 0.88rem; line-height: 1.7; flex: 1; transition: color 0.45s; }
+  .project-highlights { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .project-highlights li { font-size: 0.83rem; color: var(--muted); padding-left: 1rem; position: relative; transition: color 0.45s; }
+  .project-highlights li::before { content: '◆'; position: absolute; left: 0; color: var(--accent); font-size: 0.5rem; top: 0.35rem; }
+  .project-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border); transition: border-color 0.45s; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag { font-size: 0.7rem; padding: 0.2rem 0.6rem; background: var(--accent-soft); color: var(--text); border-radius: 3px; border: 1px solid var(--border); transition: color 0.45s, border-color 0.45s; }
+  .project-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; text-decoration: none; color: var(--accent); padding: 0.4rem 0.9rem; border: 1px solid var(--accent); border-radius: 3px; transition: all 0.25s; flex-shrink: 0; }
+  .project-link:hover { background: var(--accent); color: var(--btn-primary-text); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-group { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; transition: border-color 0.3s, transform 0.3s, background 0.45s; }
+  .skill-group:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-group-name { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; font-weight: 500; transition: color 0.45s; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag { font-size: 0.75rem; padding: 0.3rem 0.75rem; background: var(--accent-soft); color: var(--text); border-radius: 3px; border: 1px solid var(--border); transition: background 0.2s, color 0.45s, border-color 0.45s; }
+  .tag:hover { border-color: var(--accent); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; transition: border-color 0.3s, transform 0.3s, background 0.45s; position: relative; overflow: hidden; }
+  .edu-card::after { content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%); }
+  .edu-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .edu-degree { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.15rem; color: var(--white); font-weight: 700; margin-bottom: 0.5rem; transition: color 0.45s; }
+  .edu-school { color: var(--accent); font-size: 0.85rem; font-weight: 500; transition: color 0.45s; }
+  .edu-location { color: var(--muted); font-size: 0.78rem; margin-top: 0.2rem; transition: color 0.45s; }
+  .edu-year { display: inline-block; margin-top: 1.2rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 0.25rem 0.7rem; border-radius: 2px; transition: color 0.45s, border-color 0.45s; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-headline { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: clamp(2.2rem, 3.5vw, 3.5rem); color: var(--white); line-height: 1.1; transition: color 0.45s; }
+  .contact-headline em { color: var(--accent); font-style: italic; transition: color 0.45s; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--text); font-size: 0.9rem; padding: 1rem 1.4rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; transition: border-color 0.25s, transform 0.25s, color 0.25s, background 0.45s; }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(6px); color: var(--accent); }
+  .contact-link.cv-link { border-color: var(--accent); border-style: dashed; }
+  .contact-link.cv-link:hover { border-style: solid; background: var(--accent-soft); }
+  .contact-icon { font-size: 1.2rem; width: 1.4rem; text-align: center; }
+  .contact-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); transition: color 0.45s; }
+  .contact-value { font-size: 0.9rem; color: var(--text); margin-top: 0.1rem; transition: color 0.45s; }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; letter-spacing: 0.06em; background: var(--bg); transition: background 0.45s, color 0.45s, border-color 0.45s; }
+  footer span { color: var(--accent); transition: color 0.45s; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .nav-cv { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-date { color: var(--accent); font-size: 0.78rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .logo-item { padding: 0 2rem; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.4rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn { justify-content: center; }
+  }
+
+  /* ══════════ STYLE PROPRE À CE SITE ══════════ */
+  body { font-size: 16px; }
+  html { scroll-padding-top: 4.5rem; }
+  section { padding: 5.5rem 4rem; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+  .nav-links a { text-transform: none; letter-spacing: 0; font-size: 0.97rem; }
+  .nav-cv, .btn, .project-link, .project-overlay-btn { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 600; border-radius: 999px; }
+  .nav-cv { padding: 0.5rem 1.1rem; }
+  .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  [data-theme="light"] .soleil, [data-theme="dark"] .lune { display: none; }
+  h1 { font-size: clamp(3.2rem, 7vw, 6rem); letter-spacing: -0.03em; line-height: 0.98; }
+  h1 em { font-style: normal; padding-right: 0.05em; }
+  .hero-metier { font-size: 1.35rem; font-weight: 500; color: var(--white); margin-top: 1.3rem; animation: fadeUp 0.8s 0.15s ease both; }
+  .hero-sub { font-size: 1.1rem; font-weight: 400; margin-top: 0.7rem; max-width: 470px; }
+  .section-title { letter-spacing: -0.02em; margin-bottom: 2.5rem; }
+  .skill-group-name { text-transform: none; letter-spacing: 0; font-size: 1.1rem; font-weight: 600; }
+  .tag, .project-tag { font-size: 0.9rem; border-radius: 999px; }
+
+  /* Tableau de bord animé de l'accueil */
+  .ecran { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; box-shadow: 0 30px 70px rgba(4,18,30,0.28); animation: fadeUp 0.9s 0.35s ease both; transition: background 0.45s, border-color 0.45s; }
+  .ecran-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+  .ecran-kpis div { background: var(--accent-soft); border-radius: 12px; padding: 0.9rem 1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+  .ecran-kpis b { display: block; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: clamp(1.3rem, 2.2vw, 1.8rem); color: var(--accent); white-space: nowrap; line-height: 1.3; }
+  .ecran svg { display: block; width: 100%; height: auto; margin-top: 1.3rem; }
+  .ecran .b { fill: var(--accent); opacity: 0.32; transform-box: fill-box; transform-origin: bottom; animation: monte 0.9s cubic-bezier(.2,.8,.2,1) both; }
+  .ecran .courbe { fill: none; stroke: var(--accent2); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace 1.6s 1.1s ease forwards; }
+  .ecran .sol { stroke: var(--border); stroke-width: 1.5; }
+  @keyframes monte { from { transform: scaleY(0); } }
+  @keyframes trace { to { stroke-dashoffset: 0; } }
+
+  /* Bandeau des outils */
+  .logos-section { padding: 1.5rem 0; }
+  .tool-item { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.15rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color 0.25s; padding: 0 2.4rem; }
+  .tool-item:hover { color: var(--accent); }
+
+  /* Expériences : cartes sur une ligne de temps */
+  .exp-list { gap: 1.5rem; padding-left: 2.2rem; position: relative; }
+  .exp-list::before { content: ''; position: absolute; left: 6px; top: 1.5rem; bottom: 1.5rem; width: 2px; background: linear-gradient(var(--accent), var(--border)); }
+  .exp-item { display: block; background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 1.9rem 2.1rem; }
+  .exp-item:hover { border-color: var(--accent); }
+  .exp-item::before, .exp-item:hover::before { left: calc(-2.2rem - 1px); top: 2.3rem; bottom: auto; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); }
+  .exp-date { font-size: 0.95rem; color: var(--muted); }
+  .exp-company { font-size: 1.7rem; margin-top: 0.3rem; line-height: 1.2; }
+  .exp-title { font-size: 1rem; letter-spacing: 0; font-weight: 600; }
+  .exp-location { font-size: 0.95rem; }
+  .exp-points li { font-size: 1rem; padding-left: 1.4rem; }
+  .exp-points li::before { font-size: 0.9rem; }
+  .exp-type { text-transform: none; letter-spacing: 0; font-size: 0.93rem; border: 0; padding: 0; margin-top: 1.1rem; }
+  .exp-item:first-child .exp-points { display: block; columns: 2; column-gap: 2.5rem; }
+  .exp-item:first-child .exp-points li { break-inside: avoid; margin-bottom: 0.6rem; }
+
+  /* Projets : le premier prend toute la largeur */
+  .project-card { border-radius: 18px; }
+  .project-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.5fr 1fr; }
+  .project-card:first-child .project-preview { height: auto; min-height: 400px; }
+  .project-card .project-preview iframe { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; }
+  .project-card:first-child .project-title { font-size: 1.8rem; }
+  /* s'il reste une carte seule sur la dernière ligne, elle prend toute la largeur */
+  @media (min-width: 901px) {
+    .project-card:last-child:nth-child(even) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  }
+  .project-card { min-width: 0; }
+  .project-card:first-child > * { min-width: 0; }
+  .nav-logo { font-weight: 700; letter-spacing: 0; }
+  .project-preview { height: 220px; }
+  .project-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s ease; }
+  .project-card:hover .project-preview img { transform: scale(1.04); }
+  .project-preview-placeholder { background: linear-gradient(135deg, var(--accent-soft), transparent); }
+  .project-preview-placeholder .mot { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 3rem; font-weight: 700; color: var(--accent); opacity: 0.55; text-transform: none; letter-spacing: -0.02em; }
+  /* captures Power BI : toujours visibles en entier */
+  .project-card.capture .project-preview, .project-card.capture:first-child .project-preview { height: auto; min-height: 0; aspect-ratio: 16 / 9; align-self: center; background: var(--surface); }
+  .project-card.capture .project-preview img { object-fit: contain; }
+  .project-card.capture:first-child { grid-template-columns: 1.9fr 1fr; align-items: stretch; }
+  @media (max-width: 900px) { .project-card.capture:first-child { grid-template-columns: 1fr; } }
+  .project-title { font-size: 1.3rem; }
+  .project-type { text-transform: none; letter-spacing: 0; font-size: 0.85rem; border-radius: 999px; padding: 0.15rem 0.8rem; }
+  .project-desc, .project-highlights li { font-size: 1rem; }
+  .project-overlay:focus-within { opacity: 1; }
+
+  .skill-group, .edu-card { border-radius: 18px; background: var(--bg); }
+  .edu-card { background: var(--card); padding: 2rem; }
+  .edu-degree { font-size: 1.35rem; line-height: 1.25; }
+  .edu-school { font-size: 1rem; }
+  .edu-location { font-size: 0.95rem; }
+  .edu-year { text-transform: none; letter-spacing: 0; font-size: 0.9rem; border-radius: 999px; padding: 0.2rem 0.9rem; }
+  .cert-heading { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.5rem; color: var(--white); margin: 3.5rem 0 1.5rem; }
+  .cert-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .contact-link { border-radius: 14px; }
+  .contact-label { text-transform: none; letter-spacing: 0; font-size: 0.88rem; }
+  .contact-value { font-size: 1rem; }
+  .contact-headline { font-size: clamp(2.8rem, 5.5vw, 4.6rem); letter-spacing: -0.03em; line-height: 1; }
+  .contact-headline em { font-style: normal; }
+  #contact .contact-link { background: var(--bg); }
+
+  @media (max-width: 900px) {
+    section { padding: 4rem 1.4rem; }
+    .project-card:first-child { grid-template-columns: 1fr; }
+    .project-card:first-child .project-preview { min-height: 260px; }
+    .cert-list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .project-header { flex-direction: column-reverse; gap: 0.5rem; }
+    h1 { font-size: 3.6rem; }
+    .ecran { padding: 1rem; }
+    .ecran-kpis { gap: 0.5rem; }
+    .ecran-kpis div { padding: 0.7rem; font-size: 0.82rem; }
+    .ecran-kpis b { font-size: 1.15rem; }
+    .exp-list { padding-left: 1.5rem; }
+    .exp-item { padding: 1.4rem; }
+    .exp-item::before, .exp-item:hover::before { left: calc(-1.5rem - 1px); }
+    .exp-item:first-child .exp-points { columns: 1; }
+    .cert-list { grid-template-columns: 1fr; }
+  }
+  /* ── APPLICATIONS ── */
+  .sous-partie { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.7rem; color: var(--white); margin: 4rem 0 1.5rem; }
+  .apps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .app { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .app:hover { border-color: var(--accent); }
+  .app a { display: block; cursor: zoom-in; }
+  .app img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .app-vue { aspect-ratio: 16 / 9; overflow: hidden; background: var(--accent-soft); }
+  .app-vue a { height: 100%; }
+  .mobile .app-vue { display: flex; justify-content: center; gap: 1rem; padding: 1.3rem 1rem 0; }
+  .mobile .app-vue a { width: 27%; height: 120%; }
+  .mobile .app-vue img { border-radius: 14px; border: 1px solid var(--border); }
+  .app-photos { display: flex; gap: 0.5rem; padding: 0.7rem; overflow-x: auto; }
+  .app-photos a { flex: 0 0 84px; height: 54px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .mobile .app-photos a { flex-basis: 46px; height: 72px; }
+  .app-photos a:hover { border-color: var(--accent); }
+  .app-texte { padding: 0.9rem 1.8rem 1.8rem; color: var(--li-color); }
+  .app-texte h4 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.3rem; color: var(--white); line-height: 1.3; }
+  .app-type { color: var(--accent); font-size: 0.95rem; margin-bottom: 0.6rem; }
+  .app-texte .project-tags { margin-top: 1rem; }
+  @media (max-width: 900px) { .apps-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ── IMAGE EN GRAND ── */
+  .visionneuse { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; background: rgba(4,10,17,0.98); color: #fff; }
+  .visionneuse[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  .visionneuse button { font: inherit; font-weight: 600; color: #fff; background: rgba(255,255,255,0.14); border: 0; border-radius: 999px; padding: 0.7rem 1.3rem; cursor: pointer; }
+  .visionneuse button:hover { background: rgba(255,255,255,0.28); }
+  .v-haut, .v-bas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.3rem; }
+  .v-bas { justify-content: center; }
+  .v-cadre { min-height: 0; display: grid; place-items: center; padding: 0 1rem; }
+  .v-cadre img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 8px; }
+  #v-compte { min-width: 4.5rem; text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ MENU ══════════ -->
+<nav>
+  <div class="nav-logo">Baraa Djeridi</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Expériences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="assets/files/resume.pdf" download="CV_Baraa_DJERIDI.pdf" class="nav-cv">CV</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer le mode">
+      <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════ ACCUEIL ══════════ -->
+<section id="hero">
+  <div class="grid-lines"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-grid">
+    <div>
+      <h1>Baraa<br/><em>Djeridi</em></h1>
+      <p class="hero-metier">Data Analyst, Power BI et Microsoft Fabric</p>
+      <p class="hero-sub">Je modélise les données, j'automatise les pipelines et je construis des tableaux de bord utiles à la décision.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Me contacter</a>
+        <a href="assets/files/resume.pdf" download="CV_Baraa_DJERIDI.pdf" class="btn btn-cv"><span>Télécharger le CV</span></a>
+        <a href="https://www.linkedin.com/in/baraa-djeridi/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+      </div>
+    </div>
+    <!-- Tableau de bord animé (décoratif). Les 3 chiffres viennent du CV. -->
+    <div class="ecran">
+      <div class="ecran-kpis">
+        <div><b>50</b>clients suivis chez Urbyn</div>
+        <div><b>−90 %</b>de traitement manuel</div>
+        <div><b>10 000+</b>fichiers traités chez Corilus</div>
+      </div>
+      <svg viewBox="0 -14 510 194" aria-hidden="true">
+        <line class="sol" x1="0" y1="171" x2="510" y2="171"/>
+        <rect class="b" x="14" y="118" width="32" height="52" rx="5" style="animation-delay:0.50s"/><rect class="b" x="64" y="100" width="32" height="70" rx="5" style="animation-delay:0.56s"/><rect class="b" x="114" y="109" width="32" height="61" rx="5" style="animation-delay:0.62s"/><rect class="b" x="164" y="82" width="32" height="88" rx="5" style="animation-delay:0.68s"/><rect class="b" x="214" y="90" width="32" height="80" rx="5" style="animation-delay:0.74s"/><rect class="b" x="264" y="62" width="32" height="108" rx="5" style="animation-delay:0.80s"/><rect class="b" x="314" y="72" width="32" height="98" rx="5" style="animation-delay:0.86s"/><rect class="b" x="364" y="42" width="32" height="128" rx="5" style="animation-delay:0.92s"/><rect class="b" x="414" y="50" width="32" height="120" rx="5" style="animation-delay:0.98s"/><rect class="b" x="464" y="20" width="32" height="150" rx="5" style="animation-delay:1.04s"/>
+        <polyline class="courbe" pathLength="1" points="30,96 80,78 130,87 180,60 230,68 280,40 330,50 380,20 430,28 480,-2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BANDEAU DES OUTILS ══════════ -->
+<div class="logos-section">
+  <div class="logos-track-wrap" id="logosWrap">
+    <div class="logos-track" id="logosTrack">
+      <div class="logo-item tool-item">Power BI</div>
+      <div class="logo-item tool-item">Microsoft Fabric</div>
+      <div class="logo-item tool-item">Databricks</div>
+      <div class="logo-item tool-item">Snowflake</div>
+      <div class="logo-item tool-item">SQL</div>
+      <div class="logo-item tool-item">Python</div>
+      <div class="logo-item tool-item">Spark</div>
+      <div class="logo-item tool-item">Tableau</div>
+      <div class="logo-item tool-item">Alteryx</div>
+      <div class="logo-item tool-item">Talend</div>
+      <div class="logo-item tool-item">dbt</div>
+      <div class="logo-item tool-item">Azure Data Factory</div>
+      <div class="logo-item tool-item">BigQuery</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EXPÉRIENCES ══════════ -->
+<section id="experience">
+  <div class="section-inner">
+    <h2 class="section-title">Expériences</h2>
+    <div class="exp-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Mai 2026 — Présent</div>
+        <div>
+          <div class="exp-company">Urbyn</div>
+          <div class="exp-title">Data Analyst — Gestion des déchets &amp; facturation</div>
+          <div class="exp-location">Paris, France</div>
+          <ul class="exp-points">
+            <li>Modèles de données en étoile et en constellation à partir des données de collecte (registres, types de déchets, équipements, facturation)</li>
+            <li>Pipelines ETL avec Dataflows Gen1 dans Microsoft Fabric : temps de traitement manuel réduit de plus de 90 %</li>
+            <li>Gestion des gateways et rafraîchissements automatisés des datasets et des dashboards</li>
+            <li>3 tableaux de bord Power BI (registres de déchets, facturation, sous-traitance) avec détection des anomalies pour 50 clients</li>
+            <li>Diagnostic et résolution des incidents sur les rapports en production, avec Power Query et des mesures DAX</li>
+            <li>Row-Level Security (RLS) pour que chacun des 50 clients ne voie que ses propres données</li>
+            <li>Benchmark et POC sur Databricks pour évaluer son intégration et industrialiser les traitements ETL/ELT</li>
+            <li>Contrôles de qualité (scripts Python, détection des doublons) et règles de gouvernance des données</li>
+            <li>Documentation technique : modèles de données, flux ETL, définitions des KPI</li>
+            <li>Besoins métier traduits en tickets priorisés (Kanban sur Notion) et sessions de storytelling avec les équipes et les clients</li>
+          </ul>
+          <span class="exp-type">Microsoft Fabric · Power BI (Power Query, DAX, M, RLS) · SQL · Python · Databricks · Power Automate · SQL Server · Notion · Tagetik</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Juin 2024 — Sept. 2025</div>
+        <div>
+          <div class="exp-company">Sagemcom</div>
+          <div class="exp-title">Supply Chain Data Analyst</div>
+          <div class="exp-location">Tunis, Tunisie</div>
+          <ul class="exp-points">
+            <li>Modèles de données en étoile, à partir de Snowflake, et mesures DAX pour les KPI de stock : taux de couverture, rotation, valeur du stock</li>
+            <li>Tableaux de bord Power BI de suivi des stocks (niveaux, mouvements, ruptures, surstocks) pour les équipes Supply Chain et les filiales internationales</li>
+            <li>Extraction et nettoyage automatisés des données de l'ERP avec Python et SQL : moins d'erreurs et moins de temps de préparation des reportings</li>
+            <li>Détection des anomalies de stock (écarts, doublons, données incohérentes) et contrôles qualité pour fiabiliser les indicateurs</li>
+            <li>Recueil des besoins métier et présentation des analyses pour appuyer les décisions de réapprovisionnement</li>
+          </ul>
+          <span class="exp-type">Power BI (Power Query, DAX) · Snowflake · Python · SQL · SQL Server · Power Automate</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Déc. 2023 — Mai 2024</div>
+        <div>
+          <div class="exp-company">SUMMOTECH</div>
+          <div class="exp-title">Data Analyst Retail — CDI</div>
+          <div class="exp-location">Nabeul, Tunisie</div>
+          <ul class="exp-points">
+            <li>Centralisation et structuration de données retail multi-sources (Excel, PDF, bases de données) pour une vision unifiée de l'activité</li>
+            <li>Pipelines ETL automatisés avec Python (Pandas) et SQL pour traiter et analyser les données de ventes</li>
+            <li>Dashboards Power BI pour suivre les performances commerciales et les KPI</li>
+            <li>Analyse des tendances de ventes pour repérer les opportunités de croissance et optimiser le pilotage commercial</li>
+          </ul>
+          <span class="exp-type">Power BI · Python · SQL · Excel</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Févr. 2023 — Juil. 2023</div>
+        <div>
+          <div class="exp-company">Corilus</div>
+          <div class="exp-title">Ingénieure stagiaire PFE Data &amp; Web — e-santé</div>
+          <div class="exp-location">Tunis, Tunisie</div>
+          <ul class="exp-points">
+            <li>Application de facturation médicale et de suivi des patients : plus de 10 000 dossiers pris en charge</li>
+            <li>Décryptage et traitement automatiques de plus de 10 000 fichiers médicaux, avec détection des erreurs</li>
+            <li>Optimisation des requêtes avec Entity Framework et .NET</li>
+            <li>Pipelines CI/CD (Docker, GitHub Actions) : temps de déploiement réduit de 60 %</li>
+          </ul>
+          <span class="exp-type">React.js · .NET · Entity Framework · Docker · GitHub Actions</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROJETS ══════════
+     Les dashboards Power BI s'ajoutent dans la liste DASHBOARDS,
+     tout en bas de ce fichier. Ils s'affichent avant les autres projets. -->
+<section id="projects">
+  <div class="section-inner">
+    <h2 class="section-title">Projets</h2>
+    <div class="projects-grid" id="projectsGrid">
+
+      <div class="project-card reveal">
+        <div class="project-preview">
+          <iframe src="https://public.tableau.com/views/Consultations_Dashboard/Dashboard1?:embed=yes&:showVizHome=no&:toolbar=no" scrolling="no" loading="lazy" title="Dashboard des consultations médicales"></iframe>
+          <div class="project-overlay"><a href="https://public.tableau.com/app/profile/baraa.djeridi/viz/Consultations_Dashboard/Dashboard1" target="_blank" rel="noopener" class="project-overlay-btn">Voir le dashboard</a></div>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <div class="project-title">Consultations médicales</div>
+            <span class="project-type">Tableau Public</span>
+          </div>
+          <p class="project-desc">Dashboard interactif d'analyse des consultations médicales.</p>
+          <ul class="project-highlights">
+            <li>Coût moyen des consultations</li>
+            <li>Répartition par région</li>
+            <li>Tendances annuelles et taux de croissance</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-tags"><span class="project-tag">Tableau</span><span class="project-tag">Data Viz</span><span class="project-tag">Santé</span></div>
+            <a href="https://public.tableau.com/app/profile/baraa.djeridi/viz/Consultations_Dashboard/Dashboard1" target="_blank" rel="noopener" class="project-link">Ouvrir</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-preview">
+          <div class="project-preview-placeholder"><div class="mot">SQL</div></div>
+          <div class="project-overlay"><a href="https://github.com/baraaj/COVID-Project/tree/master" target="_blank" rel="noopener" class="project-overlay-btn">Voir le code</a></div>
+        </div>
+        <div class="project-body">
+          <div class="project-header">
+            <div class="project-title">Licenciements dans le monde</div>
+            <span class="project-type">SQL</span>
+          </div>
+          <p class="project-desc">Nettoyage de données puis analyse des licenciements dans le monde, avant et après la COVID.</p>
+          <ul class="project-highlights">
+            <li>Nettoyage des données en SQL</li>
+            <li>Identification des grandes tendances</li>
+            <li>Comparaison avant / après COVID</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-tags"><span class="project-tag">SQL</span><span class="project-tag">Data Cleaning</span></div>
+            <a href="https://github.com/baraaj/COVID-Project/tree/master" target="_blank" rel="noopener" class="project-link">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3 class="sous-partie">Applications web et mobiles</h3>
+    <div class="apps-grid">
+      <article class="app reveal">
+        <div class="app-vue"><a href="images/apps/corilus/1.jpg" data-galerie="corilus" data-titre="Tableau de bord"><img src="images/apps/corilus/1.jpg" alt="Corilus Health App : Tableau de bord" loading="lazy"/></a></div>
+        <div class="app-photos">
+          <a href="images/apps/corilus/2.jpg" data-galerie="corilus" data-titre="Fichiers de facturation"><img src="images/apps/corilus/2.jpg" alt="Corilus Health App : Fichiers de facturation" loading="lazy"/></a>
+          <a href="images/apps/corilus/3.jpg" data-galerie="corilus" data-titre="Calendrier"><img src="images/apps/corilus/3.jpg" alt="Corilus Health App : Calendrier" loading="lazy"/></a>
+          <a href="images/apps/corilus/4.jpg" data-galerie="corilus" data-titre="Liste des consultations"><img src="images/apps/corilus/4.jpg" alt="Corilus Health App : Liste des consultations" loading="lazy"/></a>
+          <a href="images/apps/corilus/5.jpg" data-galerie="corilus" data-titre="Ajout d&#x27;une consultation"><img src="images/apps/corilus/5.jpg" alt="Corilus Health App : Ajout d&#x27;une consultation" loading="lazy"/></a>
+          <a href="images/apps/corilus/6.jpg" data-galerie="corilus" data-titre="Tickets de support"><img src="images/apps/corilus/6.jpg" alt="Corilus Health App : Tickets de support" loading="lazy"/></a>
+          <a href="images/apps/corilus/7.jpg" data-galerie="corilus" data-titre="Détail d&#x27;un ticket"><img src="images/apps/corilus/7.jpg" alt="Corilus Health App : Détail d&#x27;un ticket" loading="lazy"/></a>
+        </div>
+        <div class="app-texte">
+          <h4>Corilus Health App</h4>
+          <p class="app-type">Application web</p>
+          <p>Gestion de la facturation médicale : détection des anomalies dans les fichiers, suivi des consultations, calendrier, tickets et tableau de bord.</p>
+          <div class="project-tags"><span class="project-tag">React</span><span class="project-tag">.NET</span><span class="project-tag">Entity Framework</span><span class="project-tag">SQL Server</span><span class="project-tag">Docker</span><span class="project-tag">CI/CD</span></div>
+        </div>
+      </article>
+      <article class="app reveal">
+        <div class="app-vue"><a href="images/apps/sportify/1.jpg" data-galerie="sportify" data-titre="Tableau de bord"><img src="images/apps/sportify/1.jpg" alt="Sportify : Tableau de bord" loading="lazy"/></a></div>
+        <div class="app-photos">
+          <a href="images/apps/sportify/2.jpg" data-galerie="sportify" data-titre="Accueil du site"><img src="images/apps/sportify/2.jpg" alt="Sportify : Accueil du site" loading="lazy"/></a>
+          <a href="images/apps/sportify/3.jpg" data-galerie="sportify" data-titre="Recherche par catégorie"><img src="images/apps/sportify/3.jpg" alt="Sportify : Recherche par catégorie" loading="lazy"/></a>
+          <a href="images/apps/sportify/4.jpg" data-galerie="sportify" data-titre="Liste des clubs"><img src="images/apps/sportify/4.jpg" alt="Sportify : Liste des clubs" loading="lazy"/></a>
+          <a href="images/apps/sportify/5.jpg" data-galerie="sportify" data-titre="Administration des clubs"><img src="images/apps/sportify/5.jpg" alt="Sportify : Administration des clubs" loading="lazy"/></a>
+          <a href="images/apps/sportify/6.jpg" data-galerie="sportify" data-titre="Administration des événements"><img src="images/apps/sportify/6.jpg" alt="Sportify : Administration des événements" loading="lazy"/></a>
+          <a href="images/apps/sportify/7.jpg" data-galerie="sportify" data-titre="Événements"><img src="images/apps/sportify/7.jpg" alt="Sportify : Événements" loading="lazy"/></a>
+          <a href="images/apps/sportify/8.jpg" data-galerie="sportify" data-titre="Newsletter"><img src="images/apps/sportify/8.jpg" alt="Sportify : Newsletter" loading="lazy"/></a>
+          <a href="images/apps/sportify/9.jpg" data-galerie="sportify" data-titre="Contact"><img src="images/apps/sportify/9.jpg" alt="Sportify : Contact" loading="lazy"/></a>
+        </div>
+        <div class="app-texte">
+          <h4>Sportify</h4>
+          <p class="app-type">Application web</p>
+          <p>Gestion de clubs sportifs : clubs, membres, actualités et événements, avec un espace d'administration et un site public.</p>
+          <div class="project-tags"><span class="project-tag">React.js</span><span class="project-tag">Node.js</span><span class="project-tag">Docker</span><span class="project-tag">CI/CD</span></div>
+        </div>
+      </article>
+      <article class="app mobile reveal">
+        <div class="app-vue"><a href="images/apps/restaurants/1.jpg" data-galerie="restaurants" data-titre="Connexion"><img src="images/apps/restaurants/1.jpg" alt="Suivi de restaurants et de livraisons : Connexion" loading="lazy"/></a><a href="images/apps/restaurants/2.jpg" data-galerie="restaurants" data-titre="Lancement de la collecte"><img src="images/apps/restaurants/2.jpg" alt="Suivi de restaurants et de livraisons : Lancement de la collecte" loading="lazy"/></a><a href="images/apps/restaurants/3.jpg" data-galerie="restaurants" data-titre="Gestion des horaires"><img src="images/apps/restaurants/3.jpg" alt="Suivi de restaurants et de livraisons : Gestion des horaires" loading="lazy"/></a></div>
+        <div class="app-photos">
+          <a href="images/apps/restaurants/4.jpg" data-galerie="restaurants" data-titre="Ajout d&#x27;un utilisateur"><img src="images/apps/restaurants/4.jpg" alt="Suivi de restaurants et de livraisons : Ajout d&#x27;un utilisateur" loading="lazy"/></a>
+        </div>
+        <div class="app-texte">
+          <h4>Suivi de restaurants et de livraisons</h4>
+          <p class="app-type">Application web, vue mobile</p>
+          <p>Collecte automatique des commandes, menus et horaires depuis plusieurs plateformes de livraison, puis suivi dans un seul outil.</p>
+          <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">SQL</span><span class="project-tag">PHP</span><span class="project-tag">HTML</span><span class="project-tag">CSS</span></div>
+        </div>
+      </article>
+      <article class="app mobile reveal">
+        <div class="app-vue"><a href="images/apps/voyage/1.jpg" data-galerie="voyage" data-titre="Accueil"><img src="images/apps/voyage/1.jpg" alt="Application de voyage : Accueil" loading="lazy"/></a><a href="images/apps/voyage/2.jpg" data-galerie="voyage" data-titre="Lieux à découvrir"><img src="images/apps/voyage/2.jpg" alt="Application de voyage : Lieux à découvrir" loading="lazy"/></a><a href="images/apps/voyage/3.jpg" data-galerie="voyage" data-titre="Mes publications"><img src="images/apps/voyage/3.jpg" alt="Application de voyage : Mes publications" loading="lazy"/></a></div>
+        <div class="app-photos">
+          <a href="images/apps/voyage/4.jpg" data-galerie="voyage" data-titre="Partage d&#x27;une expérience"><img src="images/apps/voyage/4.jpg" alt="Application de voyage : Partage d&#x27;une expérience" loading="lazy"/></a>
+          <a href="images/apps/voyage/5.jpg" data-galerie="voyage" data-titre="Discussion"><img src="images/apps/voyage/5.jpg" alt="Application de voyage : Discussion" loading="lazy"/></a>
+          <a href="images/apps/voyage/6.jpg" data-galerie="voyage" data-titre="Connexion"><img src="images/apps/voyage/6.jpg" alt="Application de voyage : Connexion" loading="lazy"/></a>
+          <a href="images/apps/voyage/7.jpg" data-galerie="voyage" data-titre="Création de compte"><img src="images/apps/voyage/7.jpg" alt="Application de voyage : Création de compte" loading="lazy"/></a>
+        </div>
+        <div class="app-texte">
+          <h4>Application de voyage</h4>
+          <p class="app-type">Application mobile</p>
+          <p>Partage de voyages, discussion entre voyageurs et notation des lieux visités.</p>
+          <div class="project-tags"><span class="project-tag">React Native</span><span class="project-tag">Firebase</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ COMPÉTENCES ══════════ -->
+<section id="skills">
+  <div class="section-inner">
+    <h2 class="section-title">Compétences</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal"><div class="skill-group-name">BI &amp; visualisation</div><div class="skill-tags"><span class="tag">Microsoft Fabric</span><span class="tag">Power BI</span><span class="tag">Power Query (M)</span><span class="tag">DAX</span><span class="tag">RLS</span><span class="tag">Tableau</span><span class="tag">Looker Studio</span></div></div>
+      <div class="skill-group reveal"><div class="skill-group-name">Data &amp; ETL</div><div class="skill-tags"><span class="tag">SQL</span><span class="tag">Python (Pandas)</span><span class="tag">Spark</span><span class="tag">Databricks</span><span class="tag">Alteryx</span><span class="tag">Talend</span><span class="tag">dbt</span><span class="tag">Azure Data Factory</span><span class="tag">SSIS</span></div></div>
+      <div class="skill-group reveal"><div class="skill-group-name">Bases de données</div><div class="skill-tags"><span class="tag">Snowflake</span><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">Oracle</span><span class="tag">BigQuery</span></div></div>
+      <div class="skill-group reveal"><div class="skill-group-name">Outils</div><div class="skill-tags"><span class="tag">Git</span><span class="tag">Jira</span><span class="tag">Figma</span><span class="tag">Azure DevOps</span><span class="tag">Notion</span><span class="tag">Power Automate</span></div></div>
+      <div class="skill-group reveal"><div class="skill-group-name">Développement web</div><div class="skill-tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">.NET</span><span class="tag">Docker</span><span class="tag">CI/CD</span></div></div>
+      <div class="skill-group reveal"><div class="skill-group-name">Langues</div><div class="skill-tags"><span class="tag">Arabe — natif</span><span class="tag">Français — C1</span><span class="tag">Anglais — C1</span><span class="tag">Allemand — A2</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FORMATION + CERTIFICATS ══════════ -->
+<section id="education">
+  <div class="section-inner">
+    <h2 class="section-title">Formation</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">Mastère Spécialisé® Business Intelligence &amp; Analytics</div>
+        <div class="edu-school">CY Tech</div>
+        <div class="edu-location">Cergy, France</div>
+        <span class="edu-year">Oct. 2025 — Juin 2026</span>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">Diplôme national d'ingénieur en informatique</div>
+        <div class="edu-school">Institut Supérieur des Sciences Appliquées et de Technologie</div>
+        <div class="edu-location">Sousse, Tunisie</div>
+        <span class="edu-year">Sept. 2018 — Juil. 2023</span>
+      </div>
+    </div>
+
+    <h3 class="cert-heading">Certificats et prix</h3>
+    <div class="cert-list">
+      <a class="contact-link" href="images/certificat-snowflake.jpg" data-galerie="certificats" data-titre="Snowflake, Data Warehousing Workshop (Badge 1)"><div><div class="contact-label">Snowflake, novembre 2026</div><div class="contact-value">Data Warehousing Workshop (Badge 1)</div></div></a>
+      <a class="contact-link" href="images/IdeaHackaton.jpg" data-galerie="certificats" data-titre="Google Great Maghreb Ideathon"><div><div class="contact-label">5e sur 150+ participants</div><div class="contact-value">Google Great Maghreb Ideathon</div></div></a>
+      <a class="contact-link" href="images/Data Analysis with Python.jpg" data-galerie="certificats" data-titre="Data Analysis with Python"><div><div class="contact-label">IBM · Coursera</div><div class="contact-value">Data Analysis with Python</div></div></a>
+      <a class="contact-link" href="images/Data Visualization with Python.jpg" data-galerie="certificats" data-titre="Data Visualization with Python"><div><div class="contact-label">IBM · Coursera</div><div class="contact-value">Data Visualization with Python</div></div></a>
+      <a class="contact-link" href="images/Databases and SQL for Data Science with Python.jpg" data-galerie="certificats" data-titre="Databases and SQL for Data Science"><div><div class="contact-label">IBM · Coursera</div><div class="contact-value">Databases and SQL for Data Science</div></div></a>
+      <a class="contact-link" href="images/Machine Learning with Python.jpg" data-galerie="certificats" data-titre="Machine Learning with Python"><div><div class="contact-label">IBM · Coursera</div><div class="contact-value">Machine Learning with Python</div></div></a>
+      <a class="contact-link" href="images/data_science_certif.jfif" data-galerie="certificats" data-titre="What is Data Science"><div><div class="contact-label">IBM · Coursera</div><div class="contact-value">What is Data Science</div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-wrap">
+      <div>
+            <h2 class="contact-headline">Travaillons<br/><em>ensemble.</em></h2>
+        <p style="color:var(--muted);margin-top:1.2rem;max-width:380px;">
+          Un poste, un projet ou une question sur mes dashboards&nbsp;? Écrivez-moi.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a href="assets/files/resume.pdf" download="CV_Baraa_DJERIDI.pdf" class="contact-link cv-link"><div><div class="contact-label">Curriculum Vitae</div><div class="contact-value">Télécharger mon CV (PDF)</div></div></a>
+        <a href="mailto:jeridibaraa@gmail.com" class="contact-link"><div><div class="contact-label">Email</div><div class="contact-value">jeridibaraa@gmail.com</div></div></a>
+        <a href="tel:+33759212612" class="contact-link"><div><div class="contact-label">Téléphone</div><div class="contact-value">+33 7 59 21 26 12</div></div></a>
+        <a href="https://www.linkedin.com/in/baraa-djeridi/" target="_blank" rel="noopener" class="contact-link"><div><div class="contact-label">LinkedIn</div><div class="contact-value">baraa-djeridi</div></div></a>
+        <a href="https://github.com/baraaj" target="_blank" rel="noopener" class="contact-link"><div><div class="contact-label">GitHub</div><div class="contact-value">baraaj</div></div></a>
+        <div class="contact-link" style="cursor:default;"><div><div class="contact-label">Localisation</div><div class="contact-value">Paris, France</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2027 <span>Baraa Djeridi</span></p></footer>
+
+<!-- ══════════ IMAGE EN GRAND ══════════ -->
+<dialog class="visionneuse" id="visionneuse" aria-label="Image en grand">
+  <div class="v-haut"><span id="v-titre"></span><button type="button" id="v-fermer">Fermer</button></div>
+  <div class="v-cadre" id="v-cadre"><img id="v-image" alt=""/></div>
+  <div class="v-bas" id="v-bas"><button type="button" id="v-avant">Précédent</button><span id="v-compte"></span><button type="button" id="v-apres">Suivant</button></div>
+</dialog>
+
+<script>
+  // ═══════════════════════════════════════════════════════════════
+  //  DASHBOARDS POWER BI
+  //  Pour en ajouter un : mettre la capture dans "images",
+  //  copier un bloc { ... }, puis changer les textes.
+  //  Le premier de la liste s'affiche en grand.
+  //  "lien" = lien public Power BI. Laisser "" s'il n'y en a pas.
+  // ═══════════════════════════════════════════════════════════════
+  const DASHBOARDS = [
+    {
+      titre: "Performance commerciale",
+      description: "Cas Fleurance Nature, avec des données fictives. Une vue pour suivre les ventes et les comparer à l'année précédente.",
+      points: ["Chiffre d'affaires, taux de marge, clients et panier moyen", "Ventes par canal, catégorie, produit et mois", "Filtres par année, canal, catégorie et région"],
+      outils: ["Power BI", "Vente", "Données fictives"],
+      image: "images/performance-commerciale.png",
+      lien: ""
+    },
+    {
+      titre: "Portefeuille de financements",
+      description: "Cas Natixis CIB, avec des données fictives. Une vue pour suivre les financements et repérer les dossiers à risque.",
+      points: ["Encours par trimestre et par client", "Dossiers à surveiller et en défaut", "Résultats des chargés de clientèle et part de la finance verte"],
+      outils: ["Power BI", "Finance", "Données fictives"],
+      image: "images/portefeuille-financements.png",
+      lien: ""
+    },
+    {
+      titre: "Location de voitures",
+      description: "Cas Europcar, avec des données fictives. Une vue pour suivre les réservations, les revenus et la satisfaction des clients.",
+      points: ["Revenus par ville, type de voiture et période", "Disponibilité des véhicules et canal de réservation", "Prévision des revenus"],
+      outils: ["Power BI", "Mobilité", "Données fictives"],
+      image: "images/location-voitures.png",
+      lien: ""
+    },
+    {
+      titre: "Suivi des formations",
+      description: "Cas Simplon, avec des données fictives. Une vue pour suivre les apprenants, de l'inscription à la sortie.",
+      points: ["Taux de sortie positive par formation", "Taux d'abandon et part de femmes", "Inscriptions par mois et répartition par région"],
+      outils: ["Power BI", "Formation", "Données fictives"],
+      image: "images/suivi-formations.png",
+      lien: ""
+    }
+  ];
+
+  // Crée une carte par dashboard (ne pas modifier)
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
+  const lienExterne = (href, cls, txt) => { const a = el('a', cls, txt); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const agrandir = (a, d) => { if (!d.lien) { a.dataset.galerie = 'dashboards'; a.dataset.titre = d.titre + ' (données fictives)'; } return a; };
+  const grid = document.getElementById('projectsGrid');
+  const premier = grid.firstElementChild;
+  DASHBOARDS.forEach(d => {
+    const url = d.lien || d.image;
+    const card = el('div', 'project-card capture reveal');
+    const prev = el('div', 'project-preview');
+    const img = el('img'); img.src = d.image; img.alt = 'Aperçu du dashboard ' + d.titre;
+    const over = el('div', 'project-overlay');
+    over.append(agrandir(lienExterne(url, 'project-overlay-btn', d.lien ? 'Voir le dashboard' : 'Agrandir'), d));
+    prev.append(img, over);
+    const body = el('div', 'project-body');
+    const head = el('div', 'project-header');
+    head.append(el('div', 'project-title', d.titre), el('span', 'project-type', 'Power BI'));
+    const ul = el('ul', 'project-highlights');
+    d.points.forEach(p => ul.append(el('li', '', p)));
+    const foot = el('div', 'project-footer');
+    const tags = el('div', 'project-tags');
+    d.outils.forEach(o => tags.append(el('span', 'project-tag', o)));
+    foot.append(tags, agrandir(lienExterne(url, 'project-link', d.lien ? 'Ouvrir' : 'Agrandir'), d));
+    body.append(head, el('p', 'project-desc', d.description), ul, foot);
+    card.append(prev, body);
+    grid.insertBefore(card, premier);
+  });
+
+  // Thème clair / sombre
+  const btn = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre');
+    try { localStorage.setItem('bd-theme', theme); } catch (e) {}
+  }
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('bd-theme'); } catch (e) {}
+  setTheme(savedTheme || 'dark');
+  btn.addEventListener('click', () => setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  // Bandeau défilant : on double la liste pour une boucle sans coupure
+  const track = document.getElementById('logosTrack');
+  track.innerHTML += track.innerHTML;
+
+  // Apparition des blocs au défilement
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(n => obs.observe(n));
+
+  // Lien actif dans le menu
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; });
+  });
+
+  // Image en grand. Pour fermer : bouton Fermer, touche Échap, clic à côté, ou bouton Retour du navigateur
+  const vue = document.getElementById('visionneuse');
+  const vImage = document.getElementById('v-image');
+  let serie = [], position = 0;
+  const afficher = n => {
+    position = (n + serie.length) % serie.length;
+    const a = serie[position];
+    vImage.src = a.href; vImage.alt = a.dataset.titre;
+    document.getElementById('v-titre').textContent = a.dataset.titre;
+    document.getElementById('v-compte').textContent = (position + 1) + ' / ' + serie.length;
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-galerie]');
+    if (!a || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const vus = new Set();
+    serie = [...document.querySelectorAll('a[data-galerie="' + a.dataset.galerie + '"]')].filter(x => !vus.has(x.href) && vus.add(x.href));
+    afficher(serie.findIndex(x => x.href === a.href));
+    vue.showModal();
+    document.body.style.overflow = 'hidden';
+    history.pushState({ image: true }, '');
+  });
+  vue.addEventListener('close', () => {
+    document.body.style.overflow = '';
+    if (history.state && history.state.image) history.back();
+  });
+  window.addEventListener('popstate', () => { if (vue.open) vue.close(); });
+  document.getElementById('v-fermer').addEventListener('click', () => vue.close());
+  document.getElementById('v-cadre').addEventListener('click', e => { if (e.target.id === 'v-cadre') vue.close(); });
+  document.getElementById('v-avant').addEventListener('click', () => afficher(position - 1));
+  document.getElementById('v-apres').addEventListener('click', () => afficher(position + 1));
+  vue.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') afficher(position - 1);
+    if (e.key === 'ArrowRight') afficher(position + 1);
+  });
+</script>
+</body>
+</html>
